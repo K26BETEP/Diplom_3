@@ -1,5 +1,8 @@
 package praktikum.tests;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Step;
+import io.qameta.allure.junit4.DisplayName;
 import org.junit.After;
 import org.junit.Test;
 import praktikum.pages.LoginPage;
@@ -17,6 +20,7 @@ public class RegisterTest extends BaseTest {
         UserHelper.delete(user);
     }
 
+    @Step("Открытие страницы регистрации через кнопку «Войти в аккаунт» и ссылку «Зарегистрироваться»")
     private RegisterPage openRegisterPage() {
         MainPage main = new MainPage(driver);
         main.clickLoginButton();
@@ -26,16 +30,24 @@ public class RegisterTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Успешная регистрация нового пользователя")
+    @Description("Проверка: пользователь с корректными данными регистрируется, "
+            + "после чего происходит переход на страницу входа")
     public void successfulRegistration() {
         RegisterPage register = openRegisterPage();
         register.fillAndSubmit(user.name, user.email, user.password);
-        assertTrue(new LoginPage(driver).isLoginFormVisible());
+        assertTrue("После регистрации должна открыться форма входа",
+                new LoginPage(driver).isLoginFormVisible());
     }
 
     @Test
+    @DisplayName("Регистрация с паролем короче 6 символов показывает ошибку")
+    @Description("Проверка: при попытке регистрации с паролем «12345» под полем пароля "
+            + "появляется сообщение «Некорректный пароль», регистрация не выполняется")
     public void tooShortPasswordShowsError() {
         RegisterPage register = openRegisterPage();
         register.fillAndSubmit(user.name, user.email, "12345");
-        assertTrue(register.isPasswordErrorVisible());
+        assertTrue("Должно отображаться сообщение «Некорректный пароль»",
+                register.isPasswordErrorVisible());
     }
 }

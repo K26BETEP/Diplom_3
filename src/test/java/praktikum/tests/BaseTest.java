@@ -23,7 +23,8 @@ public class BaseTest {
         @Override
         protected void failed(Throwable e, Description description) {
             if (driver != null) {
-                Allure.addAttachment("Скриншот при падении",
+                Allure.addAttachment(
+                        "Скриншот при падении: " + description.getMethodName(),
                         new ByteArrayInputStream(((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES)));
             }
         }
@@ -48,7 +49,6 @@ public class BaseTest {
                         "Яндекс Браузер не найден. Укажите путь через -DyandexBinary=\"C:\\...\\browser.exe\"");
             }
             options.setBinary(binary);
-            // движок Яндекс Браузера — Chromium 154, драйвер нужен именно этой версии
             String majorVersion = System.getProperty("yandexMajorVersion", "154");
             io.github.bonigarcia.wdm.WebDriverManager
                     .chromedriver()
